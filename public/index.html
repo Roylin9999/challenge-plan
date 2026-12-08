@@ -404,6 +404,7 @@ body.ro input,body.ro textarea,body.ro select{caret-color:transparent}
 @keyframes wig{50%{transform:rotate(-7deg) scale(1.05)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.card{padding:14px}.hero h1{font-size:22px}.total-row .big{font-size:46px}}
+body[data-tab="biz"] .hero,body[data-tab="biz"] .glance{display:none}
 </style>
 </head>
 <body>
@@ -1977,6 +1978,7 @@ $('pMerge').addEventListener('click', () => { if (pEdit < 0) return;
 const TABS = ['day','week','list','goal','line'];
 function setTab(t){
   if (!TABS.includes(t)) t = 'day';
+  document.body.dataset.tab = t;   /* 商機頁不顯示上面的總進度和三個圓圈 */
   document.querySelectorAll('[data-page]').forEach(p => p.hidden = p.dataset.page !== t);
   document.querySelectorAll('.tab').forEach(b => b.dataset.go===t ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
   document.querySelectorAll('.g').forEach(b => b.classList.toggle('cur', b.dataset.go===t));
